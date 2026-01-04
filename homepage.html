@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetCare | Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #2e8b57;
+      --light-green: #3cb371;
+      --dark-green: #228b22;
+      --mint-green: #98fb98;
+      --forest-green: #228b22;
+      --leaf-green: #32cd32;
+      --white: #ffffff;
+      --light-gray: #f8f9fa;
+      --medium-gray: #e9ecef;
+      --text-dark: #2d3436;
+      --text-light: #636e72;
+      --border-radius: 16px;
+      --box-shadow: 0 10px 30px rgba(46, 139, 87, 0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Background pattern */
+    .pet-bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 30c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10zm-25-15c0-8.284-6.716-15-15-15S-5 31.716-5 40s6.716 15 15 15 15-6.716 15-15zm-30 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm75-15c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10z' fill='%232e8b57'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to right, var(--primary-green), var(--light-green));
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(46, 139, 87, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      color: white;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    .logo-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      padding: 8px 15px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn-login {
+      background-color: white;
+      color: var(--primary-green);
+      padding: 12px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-login:hover {
+      background-color: var(--dark-green);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 60px;
+      background: linear-gradient(135deg, rgba(152, 251, 152, 0.2) 0%, rgba(60, 179, 113, 0.1) 100%);
+      border-bottom: 1px solid rgba(46, 139, 87, 0.1);
+    }
+
+    .hero-text {
+      max-width: 50%;
+      animation: fadeInLeft 0.8s ease-out;
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(to right, var(--primary-green), var(--forest-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 35px;
+      color: var(--text-light);
+      max-width: 90%;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to right, var(--primary-green), var(--light-green));
+      color: white;
+      padding: 18px 35px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(46, 139, 87, 0.3);
+    }
+
+    .btn-hero:hover {
+      background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(46, 139, 87, 0.4);
+    }
+
+    .hero-image {
+      max-width: 45%;
+      animation: fadeInRight 0.8s ease-out;
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      border: 8px solid white;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 60px;
+      background-color: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: var(--text-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary-green), var(--light-green));
+      border-radius: 2px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background-color: var(--white);
+      padding: 35px 30px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      border: 2px solid transparent;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(46, 139, 87, 0.2);
+      border-color: rgba(46, 139, 87, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-green);
+      margin-bottom: 25px;
+      background-color: rgba(46, 139, 87, 0.1);
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 60px;
+      background: linear-gradient(135deg, rgba(152, 251, 152, 0.1) 0%, rgba(60, 179, 113, 0.05) 100%);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      padding: 30px 25px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      text-align: center;
+      border: 1px solid rgba(46, 139, 87, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(46, 139, 87, 0.15);
+      border-color: var(--primary-green);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      color: var(--primary-green);
+      margin-bottom: 20px;
+    }
+
+    .service-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 80px 60px;
+      background-color: var(--white);
+    }
+
+    .contact-container {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+    }
+
+    .contact-info {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(46, 139, 87, 0.1);
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .contact-detail i {
+      font-size: 1.5rem;
+      color: var(--primary-green);
+      width: 40px;
+      height: 40px;
+      background-color: rgba(46, 139, 87, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .contact-form {
+      flex: 1;
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid var(--medium-gray);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+    }
+
+    .btn-submit {
+      background: linear-gradient(to right, var(--primary-green), var(--light-green));
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(46, 139, 87, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, var(--primary-green), var(--light-green));
+      color: white;
+      padding: 50px 60px 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo i {
+      font-size: 2.5rem;
+    }
+
+    .footer-logo span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .footer-column h4 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-column h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: white;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul li a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-column ul li a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background-color: white;
+      color: var(--primary-green);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .features-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 25px;
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .hero {
+        flex-direction: column;
+        padding: 50px 25px;
+        text-align: center;
+      }
+      
+      .hero-text {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+      
+      .hero-image {
+        max-width: 100%;
+      }
+      
+      .features, .services, .contact {
+        padding: 50px 25px;
+      }
+      
+      .features-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-container {
+        flex-direction: column;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Floating pets */
+    .floating-pet {
+      position: absolute;
+      font-size: 2rem;
+      color: var(--light-green);
+      opacity: 0.7;
+      z-index: -1;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .pet1 {
+      top: 15%;
+      right: 5%;
+    }
+
+    .pet2 {
+      bottom: 20%;
+      left: 5%;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background pattern -->
+  <div class="pet-bg"></div>
+  
+  <!-- Floating pets -->
+  <div class="floating-pet pet1">
+    <i class="fas fa-paw"></i>
+  </div>
+  <div class="floating-pet pet2">
+    <i class="fas fa-cat"></i>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <i class="fas fa-paw logo-icon"></i>
+      <div class="logo-text">PetCare</div>
+    </div>
+    
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html" class="btn-login">
+        <i class="fas fa-sign-in-alt"></i>
+        Login
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Your Pet's Best Friend</h1>
+      <p>Manage all your pet needs in one place — reminders, food tracking, shopping, and behaviour monitoring. Our platform helps you keep your pets healthy, happy, and safe.</p>
+      <a href="login.html" class="btn-hero">
+        <i class="fas fa-paw"></i>
+        Get Started
+      </a>
+    </div>
+    <div class="hero-image">
+      <img src="https://media.istockphoto.com/id/1223125490/vector/pet-care-veterinary-clinic-logo-tamplate-dog-and-cat-design-logo-vector-illustration.jpg?s=1024x1024&w=is&k=20&c=VXTVPzDIPCne_BLCGj3SuotlNKO1LQ2W6vPS27rkiys=" alt="Pet Care Logo">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2 class="section-title">What We Offer</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-paw"></i>
+        </div>
+        <h3>Pet Profiles & Reminders</h3>
+        <p>Create detailed profiles for each of your pets and set up custom reminders for feeding, medication, and vet appointments.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>AI Behavior Analysis</h3>
+        <p>Our AI technology analyzes your pet's behavior patterns and alerts you to any unusual activity or potential health concerns.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>Integrated Pet Shop</h3>
+        <p>Shop for high-quality pet food, toys, and accessories directly through our platform with exclusive member discounts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <h4>Health Tracking</h4>
+        <p>Monitor your pet's health metrics and vaccination schedules</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h4>Appointment Scheduling</h4>
+        <p>Book vet appointments and grooming sessions with ease</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h4>Pet Community</h4>
+        <p>Connect with other pet owners and share experiences</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h4>Training Guides</h4>
+        <p>Access professional training resources and tutorials</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <div class="contact-detail">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h4>Email</h4>
+            <p>support@petcare.com</p>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <i class="fab fa-instagram"></i>
+          <div>
+            <h4>Instagram</h4>
+            <p>@petcare_app</p>
+          </div>
+        </div>
+        
+        <div class="contact-detail">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>Support Hours</h4>
+            <p>Mon-Fri: 9AM-7PM</p>
+            <p>Sat-Sun: 10AM-5PM</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+          </div>
+          
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <div class="footer-logo">
+          <i class="fas fa-paw"></i>
+          <span>PetCare</span>
+        </div>
+        <p>Your trusted partner in pet health and happiness. Join our community of pet lovers today!</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Pet Health Tracking</a></li>
+          <li><a href="#">Vet Appointments</a></li>
+          <li><a href="#">Pet Shop</a></li>
+          <li><a href="#">Training Resources</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Data Protection</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      
+    </div>
+  </footer>
+
+  <script>
+    // Form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      // Simulate form submission
+      const btn = this.querySelector('.btn-submit');
+      const originalText = btn.textContent;
+      
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        alert(`Thank you ${name}! Your message has been sent. We'll contact you at ${email} soon.`);
+        btn.textContent = originalText;
+        btn.disabled = false;
+        document.getElementById('contactForm').reset();
+      }, 1500);
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe elements for animation
+    document.querySelectorAll('.feature-card, .service-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+    
+    // Page load greeting
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("%c🐾 Welcome to PetCare! 🐾", "color: #2e8b57; font-size: 18px; font-weight: bold;");
+      console.log("%cYour pet's health and happiness is our priority!", "color: #3cb371; font-size: 14px;");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare | Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e8b57;
+            --light-green: #3cb371;
+            --dark-green: #228b22;
+            --mint-green: #98fb98;
+            --forest-green: #228b22;
+            --leaf-green: #32cd32;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --error-red: #e74c3c;
+            --success-green: #27ae60;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 30px rgba(46, 139, 87, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern */
+        .pet-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 30c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10zm-25-15c0-8.284-6.716-15-15-15S-5 31.716-5 40s6.716 15 15 15 15-6.716 15-15zm-30 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm75-15c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10z' fill='%232e8b57'/%3E%3C/svg%3E");
+            background-size: 180px;
+        }
+
+        /* Pet icons floating */
+        .pet-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--light-green);
+            opacity: 0.7;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .dog {
+            top: 15%;
+            right: 10%;
+        }
+
+        .cat {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 0.5s;
+        }
+
+        .fish {
+            top: 25%;
+            left: 12%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            position: relative;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 139, 87, 0.2);
+        }
+
+        /* Header section */
+        .header {
+            padding: 40px 40px 20px;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary-green), var(--light-green));
+            color: white;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 5%;
+            width: 90%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Form section */
+        .form-container {
+            padding: 40px;
+        }
+
+        #registerForm {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        .input-field input::placeholder {
+            color: #aaa;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 18px;
+            top: 45px;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .input-field input:focus + i {
+            color: var(--dark-green);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 45px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-green);
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 8px;
+            height: 6px;
+            border-radius: 3px;
+            background-color: var(--medium-gray);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .strength-weak {
+            background-color: var(--error-red);
+            width: 25%;
+        }
+
+        .strength-medium {
+            background-color: #f39c12;
+            width: 50%;
+        }
+
+        .strength-good {
+            background-color: #f1c40f;
+            width: 75%;
+        }
+
+        .strength-strong {
+            background-color: var(--success-green);
+            width: 100%;
+        }
+
+        .strength-text {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: var(--text-light);
+        }
+
+        /* Terms and conditions */
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .terms input {
+            margin-top: 5px;
+            accent-color: var(--primary-green);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .terms label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .terms a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        /* Submit button */
+        .btn {
+            background: linear-gradient(to right, var(--primary-green), var(--light-green));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Login link */
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .login-link a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .login-link a:hover {
+            color: var(--dark-green);
+            text-decoration: underline;
+        }
+
+        /* Error message */
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        /* Success message */
+        .success-message {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 40px;
+            background-color: rgba(46, 139, 87, 0.05);
+            border-top: 1px solid rgba(46, 139, 87, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .header, .form-container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .logo-icon {
+                font-size: 2rem;
+                margin-right: 10px;
+            }
+            
+            .pet-icon {
+                display: none;
+            }
+        }
+
+        /* Animation for form */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Two column layout for name */
+        .name-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .name-fields {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="pet-bg"></div>
+    
+    <!-- Floating pet icons -->
+    <div class="pet-icon dog">
+        <i class="fas fa-paw"></i>
+    </div>
+    <div class="pet-icon cat">
+        <i class="fas fa-cat"></i>
+    </div>
+    <div class="pet-icon fish">
+        <i class="fas fa-fish"></i>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-paw logo-icon"></i>
+                <h1>PetCare</h1>
+            </div>
+            <p class="tagline">Join our community of pet lovers</p>
+        </div>
+
+        <div class="form-container">
+            <!-- Success message placeholder -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <span>Registration successful! Redirecting...</span>
+            </div>
+
+            <form id="registerForm" onsubmit="return handleRegister(event)">
+                <!-- Name fields in two columns -->
+                <div class="name-fields">
+                    <div class="input-field">
+                        <label for="firstName">First Name</label>
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="firstName" id="firstName" placeholder="First name" required>
+                        <div class="error-message" id="firstNameError">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>First name is required</span>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="lastName">Last Name</label>
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="lastName" id="lastName" placeholder="Last name" required>
+                        <div class="error-message" id="lastNameError">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Last name is required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="email">Email Address</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter a valid email address</span>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="phone">Phone Number</label>
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" name="phone" id="phone" placeholder="Enter your phone number" required>
+                    <div class="error-message" id="phoneError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter a valid phone number</span>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="password">Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" id="password" placeholder="Create a password" required>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    
+                    <!-- Password strength indicator -->
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Password strength: None</div>
+                    
+                    <div class="error-message" id="passwordError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Password must be at least 8 characters with uppercase, lowercase and number</span>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm your password" required>
+                    <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <div class="error-message" id="confirmPasswordError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Passwords do not match</span>
+                    </div>
+                </div>
+
+              
+
+                <!-- Terms and Conditions -->
+                <div class="terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>. I understand that PetCare will use my information in accordance with these policies.
+                    </label>
+                </div>
+                <div class="error-message" id="termsError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>You must agree to the terms and conditions</span>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <span id="btnText">Create PetCare Account</span>
+                    <span id="btnSpinner" class="spinner" style="display: none;"></span>
+                </button>
+
+                <p class="login-link">
+                    Already have an account? <a href="login.html">Login here</a>
+                </p>
+            </form>
+        </div>
+
+        <div class="footer">
+             </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Toggle confirm password visibility
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const icon = this.querySelector('i');
+            
+            if (confirmPasswordInput.type === 'password') {
+                confirmPasswordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                confirmPasswordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form validation functions
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            const re = /^[\+]?[1-9][\d]{0,15}$/;
+            return re.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+
+        function validatePassword(password) {
+            // At least 8 characters, one uppercase, one lowercase, one number
+            const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+            return re.test(password);
+        }
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            // Reset
+            strengthBar.className = 'strength-bar';
+            strengthBar.style.width = '0%';
+            
+            if (password.length === 0) {
+                strengthText.textContent = 'Password strength: None';
+                return;
+            }
+            
+            // Length check
+            if (password.length >= 8) strength += 25;
+            
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength += 25;
+            
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength += 25;
+            
+            // Number check
+            if (/\d/.test(password)) strength += 25;
+            
+            // Update UI
+            strengthBar.style.width = strength + '%';
+            
+            if (strength <= 25) {
+                strengthBar.className = 'strength-bar strength-weak';
+                strengthText.textContent = 'Password strength: Weak';
+            } else if (strength <= 50) {
+                strengthBar.className = 'strength-bar strength-medium';
+                strengthText.textContent = 'Password strength: Medium';
+            } else if (strength <= 75) {
+                strengthBar.className = 'strength-bar strength-good';
+                strengthText.textContent = 'Password strength: Good';
+            } else {
+                strengthBar.className = 'strength-bar strength-strong';
+                strengthText.textContent = 'Password strength: Strong';
+            }
+        }
+
+        // Event listeners for validation
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const termsInput = document.getElementById('terms');
+        
+        const firstNameError = document.getElementById('firstNameError');
+        const lastNameError = document.getElementById('lastNameError');
+        const emailError = document.getElementById('emailError');
+        const phoneError = document.getElementById('phoneError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const termsError = document.getElementById('termsError');
+
+        // Real-time validation
+        firstNameInput.addEventListener('blur', function() {
+            if (!validateName(this.value)) {
+                firstNameError.classList.add('show');
+            } else {
+                firstNameError.classList.remove('show');
+            }
+        });
+
+        lastNameInput.addEventListener('blur', function() {
+            if (!validateName(this.value)) {
+                lastNameError.classList.add('show');
+            } else {
+                lastNameError.classList.remove('show');
+            }
+        });
+
+        emailInput.addEventListener('blur', function() {
+            if (!validateEmail(this.value) && this.value !== '') {
+                emailError.classList.add('show');
+            } else {
+                emailError.classList.remove('show');
+            }
+        });
+
+        phoneInput.addEventListener('blur', function() {
+            if (!validatePhone(this.value) && this.value !== '') {
+                phoneError.classList.add('show');
+            } else {
+                phoneError.classList.remove('show');
+            }
+        });
+
+        passwordInput.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+            
+            if (!validatePassword(this.value) && this.value !== '') {
+                passwordError.classList.add('show');
+            } else {
+                passwordError.classList.remove('show');
+            }
+            
+            // Check if passwords match
+            if (confirmPasswordInput.value !== '' && this.value !== confirmPasswordInput.value) {
+                confirmPasswordError.classList.add('show');
+            } else {
+                confirmPasswordError.classList.remove('show');
+            }
+        });
+
+        confirmPasswordInput.addEventListener('input', function() {
+            if (this.value !== passwordInput.value && this.value !== '') {
+                confirmPasswordError.classList.add('show');
+            } else {
+                confirmPasswordError.classList.remove('show');
+            }
+        });
+
+        // Registration handler
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            // Get form elements
+            const form = event.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // Reset errors
+            const errors = [
+                firstNameError, lastNameError, emailError, 
+                phoneError, passwordError, confirmPasswordError, termsError
+            ];
+            errors.forEach(error => error.classList.remove('show'));
+            
+            // Validate all fields
+            let isValid = true;
+            
+            if (!validateName(firstName)) {
+                firstNameError.classList.add('show');
+                firstNameInput.focus();
+                isValid = false;
+            }
+            
+            if (!validateName(lastName)) {
+                lastNameError.classList.add('show');
+                if (isValid) lastNameInput.focus();
+                isValid = false;
+            }
+            
+            if (!validateEmail(email)) {
+                emailError.classList.add('show');
+                if (isValid) emailInput.focus();
+                isValid = false;
+            }
+            
+            if (!validatePhone(phone)) {
+                phoneError.classList.add('show');
+                if (isValid) phoneInput.focus();
+                isValid = false;
+            }
+            
+            if (!validatePassword(password)) {
+                passwordError.classList.add('show');
+                if (isValid) passwordInput.focus();
+                isValid = false;
+            }
+            
+            if (password !== confirmPassword) {
+                confirmPasswordError.classList.add('show');
+                if (isValid) confirmPasswordInput.focus();
+                isValid = false;
+            }
+            
+            if (!terms) {
+                termsError.classList.add('show');
+                if (isValid) termsInput.focus();
+                isValid = false;
+            }
+            
+            if (!isValid) return false;
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Creating account...';
+            btnSpinner.style.display = 'inline-block';
+            
+            // Simulate API call (replace with actual fetch call)
+            /*
+            setTimeout(() => {
+                // Show success message
+                successMessage.classList.add('show');
+                
+                // Log registration data (in real app, this would be sent to server)
+                console.log('Registration data:', {
+                    firstName, lastName, email, phone, 
+                    passwordLength: password.length
+                });
+                
+                // Redirect after delay
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 2000);
+            }, 2000);
+            */
+            
+            // Actual fetch implementation
+            
+            const formData = new FormData(form);
+            
+            fetch('http://127.0.0.1:5000/register', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    successMessage.classList.add('show');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    alert(data.message || 'Registration failed!');
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Create PetCare Account';
+                    btnSpinner.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error);
+                submitBtn.disabled = false;
+                btnText.textContent = 'Create PetCare Account';
+                btnSpinner.style.display = 'none';
+            });
+            
+            
+            return false;
+        }
+
+        // Add animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("%c🐾 PetCare Registration 🐾", "color: #2e8b57; font-size: 18px; font-weight: bold;");
+            console.log("%cJoin our community of pet lovers!", "color: #3cb371; font-size: 14px;");
+            
+            // Format phone number as user types
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length > 3 && value.length <= 6) {
+                    value = value.replace(/(\d{3})(\d+)/, '$1-$2');
+                } else if (value.length > 6) {
+                    value = value.replace(/(\d{3})(\d{3})(\d+)/, '$1-$2-$3');
+                }
+                
+                e.target.value = value;
+            });
+        });
+    </script>
+</body>
+</html>

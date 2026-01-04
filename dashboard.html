@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2e8b57;
+            text-align: center;
+        }
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .menu {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .menu-item {
+            background: #3cb371;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 10px;
+            flex: 1;
+            min-width: 150px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .menu-item:hover {
+            background: #228b22;
+        }
+        .logout {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .logout a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .logout a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 PetCare Dashboard</h1>
+        <div class="welcome">
+            <h2>Welcome to your PetCare dashboard!</h2>
+            <p>Manage your pets, shop for supplies, and more.</p>
+        </div>
+        <div class="menu">
+            <a href="shop.html" class="menu-item">
+                <i class="fas fa-shopping-cart fa-2x"></i>
+                <br>Shop
+            </a>
+            <a href="cart.html" class="menu-item">
+                <i class="fas fa-shopping-basket fa-2x"></i>
+                <br>Cart
+            </a>
+            <a href="index.html" class="menu-item">
+                <i class="fas fa-paw fa-2x"></i>
+                <br>My Pets
+            </a>
+            <a href="profile.html" class="menu-item">
+                <i class="fas fa-user fa-2x"></i>
+                <br>Profile
+            </a>
+        </div>
+        <div class="logout">
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Logout function
+        function logout() {
+            localStorage.removeItem('access_token');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e8b57;
+            --light-green: #3cb371;
+            --dark-green: #228b22;
+            --mint-green: #98fb98;
+            --forest-green: #228b22;
+            --leaf-green: #32cd32;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --error-red: #e74c3c;
+            --success-green: #27ae60;
+            --border-radius: 16px;
+            --box-shadow: 0 10px 30px rgba(46, 139, 87, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern */
+        .pet-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 30c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10zm-25-15c0-8.284-6.716-15-15-15S-5 31.716-5 40s6.716 15 15 15 15-6.716 15-15zm-30 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm75-15c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 25c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10z' fill='%232e8b57'/%3E%3C/svg%3E");
+            background-size: 180px;
+        }
+
+        /* Pet icons floating */
+        .pet-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--light-green);
+            opacity: 0.7;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .dog {
+            top: 15%;
+            right: 10%;
+        }
+
+        .cat {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 0.5s;
+        }
+
+        .bird {
+            top: 25%;
+            left: 12%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            position: relative;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 139, 87, 0.2);
+        }
+
+        /* Header section */
+        .header {
+            padding: 40px 40px 20px;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary-green), var(--light-green));
+            color: white;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 5%;
+            width: 90%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Form section */
+        .form-container {
+            padding: 40px;
+        }
+
+        #loginForm {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        .input-field input::placeholder {
+            color: #aaa;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 18px;
+            top: 45px;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .input-field input:focus + i {
+            color: var(--dark-green);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 45px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-green);
+        }
+
+        /* Additional options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .remember-me input {
+            accent-color: var(--primary-green);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--dark-green);
+            text-decoration: underline;
+        }
+
+        /* Submit button */
+        .btn {
+            background: linear-gradient(to right, var(--primary-green), var(--light-green));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, var(--dark-green), var(--primary-green));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Register link */
+        .register-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .register-link a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .register-link a:hover {
+            color: var(--dark-green);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 40px;
+            background-color: rgba(46, 139, 87, 0.05);
+            border-top: 1px solid rgba(46, 139, 87, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error message */
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        /* Success message */
+        .success-message {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .header, .form-container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .logo-icon {
+                font-size: 2rem;
+                margin-right: 10px;
+            }
+            
+            .pet-icon {
+                display: none;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+
+        /* Animation for form */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="pet-bg"></div>
+    
+    <!-- Floating pet icons -->
+    <div class="pet-icon dog">
+        <i class="fas fa-paw"></i>
+    </div>
+    <div class="pet-icon cat">
+        <i class="fas fa-cat"></i>
+    </div>
+    <div class="pet-icon bird">
+        <i class="fas fa-dove"></i>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-paw logo-icon"></i>
+                <h1>PetCare</h1>
+            </div>
+            <p class="tagline">Welcome back! Please login to your account</p>
+        </div>
+
+        <div class="form-container">
+            <!-- Success message placeholder -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <span>Login successful! Redirecting...</span>
+            </div>
+
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="input-field">
+                    <label for="email">Email</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter a valid email address</span>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="password">Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <div class="error-message" id="passwordError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Password must be at least 6 characters</span>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="/forgot-password" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <span id="btnText">Login to PetCare</span>
+                    <span id="btnSpinner" class="spinner" style="display: none;"></span>
+                </button>
+
+                <p class="register-link">
+                    New here? <a href="register.html">Create an account</a>
+                </p>
+            </form>
+        </div>
+
+        <div class="footer">
+            
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form validation
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        emailInput.addEventListener('blur', function() {
+            if (!validateEmail(this.value) && this.value !== '') {
+                emailError.classList.add('show');
+            } else {
+                emailError.classList.remove('show');
+            }
+        });
+
+        passwordInput.addEventListener('blur', function() {
+            if (!validatePassword(this.value) && this.value !== '') {
+                passwordError.classList.add('show');
+            } else {
+                passwordError.classList.remove('show');
+            }
+        });
+
+        // Login handler
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            // Get form elements
+            const form = event.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Get form values
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Basic validation
+            if (!validateEmail(email)) {
+                emailError.classList.add('show');
+                emailInput.focus();
+                return false;
+            }
+            
+            if (!validatePassword(password)) {
+                passwordError.classList.add('show');
+                passwordInput.focus();
+                return false;
+            }
+            
+            // Hide errors
+            emailError.classList.remove('show');
+            passwordError.classList.remove('show');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Logging in...';
+            btnSpinner.style.display = 'inline-block';
+            
+            // Actual fetch implementation
+            const formData = new FormData(form);
+            
+            fetch('http://127.0.0.1:5000/login', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Store access_token in localStorage
+                    localStorage.setItem('access_token', data.access_token);
+                    successMessage.classList.add('show');
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    alert(data.message || 'Login failed!');
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Login to PetCare';
+                    btnSpinner.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error);
+                submitBtn.disabled = false;
+                btnText.textContent = 'Login to PetCare';
+                btnSpinner.style.display = 'none';
+            });
+            
+            return false;
+        }
+
+        // Add animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("%c🐾 PetCare Login 🐾", "color: #2e8b57; font-size: 18px; font-weight: bold;");
+            console.log("%cDemo credentials: email: demo@petcare.com, password: petcare123", "color: #3cb371; font-size: 14px;");
+        });
+    </script>
+</body>
+</html>

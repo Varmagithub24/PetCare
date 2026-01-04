@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetCare Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: 
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(200, 255, 225, 0.6)),
+        url('https://images.unsplash.com/photo-1601758123927-1968fcdedc2f?auto=format&fit=crop&w=1920&q=80') 
+        no-repeat center center/cover;
+      background-attachment: fixed;
+    }
+
+    header {
+      background-color: rgba(245, 255, 247, 0.9);
+      padding: 20px 40px;
+      border-radius: 0 0 15px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      color: #2e7d4f;
+    }
+
+    header button {
+      background: #5ecb93;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    header button:hover {
+      background: #48b67f;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2e7d4f;
+      margin-bottom: 15px;
+    }
+
+    .form-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    input, textarea {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #5ecb93;
+    }
+
+    button.add-btn {
+      background: #5ecb93;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    button.add-btn:hover {
+      background: #48b67f;
+    }
+
+    button.add-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .list-section {
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
+      border-left: 4px solid #5ecb93;
+    }
+
+    .card h4 {
+      color: #2e7d4f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .empty {
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      margin-top: 10px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .pet-count {
+      color: #2e7d4f;
+      font-weight: 500;
+      margin-bottom: 15px;
+      padding: 8px 12px;
+      background: #f0f9f4;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .add-pet-btn-container {
+      display: flex;
+      justify-content: center;
+      margin: 25px 0 15px;
+    }
+
+    .add-pet-main-btn {
+      background: #5ecb93;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-pet-main-btn:hover {
+      background: #48b67f;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(94, 203, 147, 0.3);
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .message.success {
+      background: #e8f5e9;
+      color: #2e7d4f;
+      border: 1px solid #c8e6c9;
+    }
+
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+
+    .delete-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: #ff5252;
+    }
+
+    .pet-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .pet-detail {
+      background: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fas fa-paw"></i> My Pets</h1>
+    <div style="display: flex; gap: 10px;">
+      <button onclick="window.location.href='dashboard.html'"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</button>
+      <button onclick="window.location.href='shop.html'"><i class="fas fa-store"></i> Go to Shop</button>
+      <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Add Pet Button -->
+    <div class="add-pet-btn-container">
+      <button class="add-pet-main-btn" id="showPetFormBtn">
+        <i class="fas fa-plus"></i> Add New Pet
+      </button>
+    </div>
+
+    <!-- Message Display -->
+    <div class="message" id="message"></div>
+
+    <!-- Pet Form (Initially Hidden) -->
+    <section id="petFormSection" style="display: none;">
+      <h2>🐕 Add Your Pet</h2>
+      <form id="petForm" class="form-section">
+        <input type="text" id="petName" placeholder="Pet Name" required />
+        <input type="text" id="petType" placeholder="Type (e.g., Dog, Cat)" required />
+        <input type="number" id="petAge" placeholder="Age (in years)" required />
+        <input type="text" id="petBreed" placeholder="Breed (Optional)" />
+        <button type="submit" class="add-btn">Add Pet</button>
+        <button type="button" class="add-btn" id="cancelPetForm" style="background: #ff6b6b;">Cancel</button>
+      </form>
+    </section>
+
+    <!-- Pets List Section -->
+    <section>
+      <h2>📋 Your Pets</h2>
+      <div class="pet-count" id="petCount">You have 0 pets</div>
+      <div class="list-section" id="petList">
+        <p class="empty">No pets added yet. Click "Add New Pet" to get started!</p>
+      </div>
+    </section>
+
+
+  </div>
+
+  <script>
+    // DOM Elements
+    const showPetFormBtn = document.getElementById('showPetFormBtn');
+    const petFormSection = document.getElementById('petFormSection');
+    const petForm = document.getElementById('petForm');
+    const cancelPetForm = document.getElementById('cancelPetForm');
+    const petList = document.getElementById('petList');
+    const petCount = document.getElementById('petCount');
+    const message = document.getElementById('message');
+
+    // Track expanded pet
+    let expandedPetId = null;
+
+    // Load data from API
+    let pets = [];
+    let reminders = JSON.parse(localStorage.getItem('reminders')) || [];
+
+    // API base URL - dynamically uses current host and port
+    const API_BASE = window.location.origin;
+
+    // Load pets from API
+    async function loadPets() {
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+      try {
+        const response = await fetch(`${API_BASE}/api/pets`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await response.json();
+        if (data.success) {
+          pets = data.pets;
+          renderPets();
+        } else {
+          showMessage('Failed to load pets: ' + data.message, 'error');
+        }
+      } catch (error) {
+        showMessage('Error loading pets: ' + error.message, 'error');
+      }
+    }
+
+    // Show/Hide Pet Form
+    showPetFormBtn.addEventListener('click', () => {
+      petFormSection.style.display = 'block';
+      showPetFormBtn.style.display = 'none';
+      document.getElementById('petName').focus();
+    });
+
+    cancelPetForm.addEventListener('click', () => {
+      petFormSection.style.display = 'none';
+      showPetFormBtn.style.display = 'flex';
+      petForm.reset();
+      hideMessage();
+    });
+
+    // Add Pet
+    petForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+      const name = document.getElementById('petName').value.trim();
+      const type = document.getElementById('petType').value.trim();
+      const age = parseInt(document.getElementById('petAge').value.trim());
+      const breed = document.getElementById('petBreed').value.trim();
+
+      try {
+        const response = await fetch(`${API_BASE}/api/pets`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            name,
+            species: type,
+            age,
+            breed: breed || null
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showMessage(`Pet "${name}" added successfully!`, 'success');
+          petForm.reset();
+          petFormSection.style.display = 'none';
+          showPetFormBtn.style.display = 'flex';
+          loadPets(); // Reload pets from API
+        } else {
+          showMessage('Failed to add pet: ' + data.message, 'error');
+        }
+      } catch (error) {
+        showMessage('Error adding pet: ' + error.message, 'error');
+      }
+    });
+
+    // Delete Pet
+    async function deletePet(petId) {
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+      try {
+        const response = await fetch(`${API_BASE}/api/pets/${petId}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await response.json();
+        if (data.success) {
+          showMessage('Pet removed successfully!', 'success');
+          loadPets(); // Reload pets from API
+        } else {
+          showMessage('Failed to delete pet: ' + data.message, 'error');
+        }
+      } catch (error) {
+        showMessage('Error deleting pet: ' + error.message, 'error');
+      }
+    }
+
+
+
+    // Toggle pet expansion
+    function togglePetExpansion(petId) {
+      if (expandedPetId === petId) {
+        expandedPetId = null;
+      } else {
+        expandedPetId = petId;
+      }
+      renderPets();
+    }
+
+    // Add Reminder for a specific pet
+    function addReminderForPet(petId, text, date) {
+      reminders.push({
+        text,
+        date,
+        petId,
+        id: Date.now()
+      });
+      localStorage.setItem('reminders', JSON.stringify(reminders));
+      showMessage('Reminder added successfully!', 'success');
+      renderPets();
+    }
+
+    // Delete Reminder
+    function deleteReminder(reminderId) {
+      reminders = reminders.filter(r => r.id !== reminderId);
+      localStorage.setItem('reminders', JSON.stringify(reminders));
+      showMessage('Reminder removed successfully!', 'success');
+      renderPets();
+    }
+
+    // Render Pets
+    function renderPets() {
+      petCount.textContent = `You have ${pets.length} ${pets.length === 1 ? 'pet' : 'pets'}`;
+
+      if (pets.length === 0) {
+        petList.innerHTML = `<p class="empty">No pets added yet. Click "Add New Pet" to get started!</p>`;
+        return;
+      }
+
+      petList.innerHTML = pets.map(pet => {
+        const isExpanded = expandedPetId === pet.id;
+        const petReminders = reminders.filter(r => r.petId === pet.id);
+
+        return `
+          <div class="card ${isExpanded ? 'expanded' : ''}" onclick="togglePetExpansion(${pet.id})" style="cursor: pointer;">
+            <h4><i class="fas fa-${getPetIcon(pet.species)}"></i> ${pet.name} <i class="fas fa-chevron-${isExpanded ? 'up' : 'down'}" style="float: right;"></i></h4>
+            <div class="pet-details">
+              <div class="pet-detail"><strong>Type:</strong> ${pet.species}</div>
+              <div class="pet-detail"><strong>Age:</strong> ${pet.age} years</div>
+              <div class="pet-detail"><strong>Breed:</strong> ${pet.breed || 'Not specified'}</div>
+            </div>
+            ${isExpanded ? `
+              <div class="expanded-content" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                <h5 style="color: #2e7d4f; margin-bottom: 10px;"><i class="fas fa-bell"></i> Reminders for ${pet.name}</h5>
+                <form class="form-section reminder-form" style="margin-bottom: 15px;" onsubmit="event.preventDefault(); const text = this.querySelector('input[type=text]').value.trim(); const date = this.querySelector('input[type=datetime-local]').value; if(text && date) { addReminderForPet(${pet.id}, text, date); this.reset(); }">
+                  <input type="text" placeholder="Reminder (e.g., Vet appointment)" required />
+                  <input type="datetime-local" required />
+                  <button type="submit" class="add-btn">Add Reminder</button>
+                </form>
+                <div class="reminders-list">
+                  ${petReminders.length ? petReminders.map(r => `
+                    <div class="card" style="margin-bottom: 10px; padding: 10px;">
+                      <h5><i class="fas fa-bell"></i> ${r.text}</h5>
+                      <p><strong>Due:</strong> ${new Date(r.date).toLocaleString()}</p>
+                      <button class="delete-btn" onclick="event.stopPropagation(); deleteReminder(${r.id})">
+                        <i class="fas fa-trash"></i> Remove
+                      </button>
+                    </div>
+                  `).join('') : '<p class="empty" style="margin: 10px 0;">No reminders yet.</p>'}
+                </div>
+              </div>
+            ` : ''}
+            <button class="delete-btn" onclick="event.stopPropagation(); deletePet(${pet.id})" style="margin-top: 10px;">
+              <i class="fas fa-trash"></i> Remove Pet
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Helper function to get pet icon
+    function getPetIcon(type) {
+      const icons = {
+        'dog': 'dog',
+        'cat': 'cat',
+        'bird': 'crow',
+        'fish': 'fish',
+        'rabbit': 'rabbit',
+        'hamster': 'mouse',
+        'turtle': 'turtle'
+      };
+      
+      const lowerType = type.toLowerCase();
+      return icons[lowerType] || 'paw';
+    }
+
+
+
+    // Show message
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = `message ${type}`;
+      message.style.display = 'block';
+      
+      setTimeout(() => {
+        hideMessage();
+      }, 3000);
+    }
+
+    // Hide message
+    function hideMessage() {
+      message.style.display = 'none';
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('access_token');
+      window.location.href = 'login.html';
+    }
+
+    // Initialize
+    loadPets();
+  </script>
+
+</body>
+</html>
